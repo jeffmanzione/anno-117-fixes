@@ -1,0 +1,23 @@
+{
+  "Anno": 8,
+  "ModID": "aulus-aegyptus-gold-fix-jeffmanzione",
+  "Version": "1.0.0",
+  "Difficulty": "unchanged",
+  "GameSetup": {
+    "RequiresNewGame": false,
+    "SafeToRemove": true,
+    "Multiplayer": true,
+    "Campaign": true
+  },
+  "ModName": {
+    "English": "Fix: Aulus Aurius Aureus Aegyptus Gold"
+  },
+  "Category": {
+    "English": "Fix"
+  },
+  "Description": {
+    "English": "Fixes a bug in Anno 117 v3.0.2: the specialist Aulus Aurius Aureus, Auric Auk, gives his gold deposit only to Latium gold buildings. With this fix he also gives the Aegyptus gold fertility to Aegyptus gold mines and gold washers."
+  },
+  "CreatorName": "jeffmanzione",
+  "CreatorContact": "https://github.com/jeffmanzione/anno-117-fixes"
+}

@@ -1,0 +1,58 @@
+<ModOps>
+  <!--
+    Fix: Aulus Aurius Aureus, Auric Auk (item 144878) does not give the
+    Aegyptus gold fertility to Aegyptus gold mines and gold washers.
+
+    Vanilla (v3.0.2):
+      Item 144878 (ItemWithBoost)
+        Effect/Buffs               -> 144879  ProductivityUpgrade +25%, AddedFertility 32027 (Gold Ore, Latium)
+        ItemWithBoost/BoostBuffs   -> 144897  ProductivityUpgrade +50%, AddedFertility 32027 (Gold Ore, Latium)
+
+    Aegyptus gold buildings (152204, 152249) need fertility 150506 (Gold Ore, Aegyptus),
+    which the item never adds, so they still lack the deposit.
+
+    This fix:
+      1. Adds a new BuildingBuff that adds fertility 150506 at 100%.
+      2. Adds that buff to the item's base buffs and to its boost buffs, the same way
+         the vanilla buffs both add 32027. A buff only matters to buildings that need
+         its fertility, so Latium gold buildings are unaffected.
+      3. Adds the Aegyptus gold mine and gold washer to the item's targets if they are
+         not there already.
+  -->
+
+  <!-- 1. New buff: Aegyptus gold ore fertility. -->
+  <ModOp Type="addNextSibling" GUID="144879">
+    <Asset>
+      <Template>BuildingBuff</Template>
+      <Values>
+        <Standard>
+          <GUID>1711700001</GUID>
+          <Name>Fix Aulus Aurius Aureus Fertility Gold Ore Aegyptus</Name>
+          <IconFilename>data/ui/fhd/dlc01/icon_content/item_specialist/male/icon_3d_dlc01_male_15.png</IconFilename>
+        </Standard>
+        <Buff>
+          <SourceCategory>Item</SourceCategory>
+        </Buff>
+        <FactoryUpgrade>
+          <AddedFertility>150506</AddedFertility>
+        </FactoryUpgrade>
+      </Values>
+    </Asset>
+  </ModOp>
+
+  <!-- 2. Give the buff to the item, both before and after its boost. -->
+  <ModOp Type="add" GUID="144878" Path="/Values/Effect/Buffs">
+    <Item><GUID>1711700001</GUID></Item>
+  </ModOp>
+  <ModOp Type="add" GUID="144878" Path="/Values/ItemWithBoost/BoostBuffs" AllowNoMatch="1">
+    <Item><GUID>1711700001</GUID></Item>
+  </ModOp>
+
+  <!-- 3. Make sure the Aegyptus gold buildings are targets. Skipped if a later patch already lists them. -->
+  <ModOp Type="add" GUID="144878" Path="/Values/Effect/Targets[not(Item/GUID='152204')]" AllowNoMatch="1">
+    <Item><GUID>152204</GUID></Item>
+  </ModOp>
+  <ModOp Type="add" GUID="144878" Path="/Values/Effect/Targets[not(Item/GUID='152249')]" AllowNoMatch="1">
+    <Item><GUID>152249</GUID></Item>
+  </ModOp>
+</ModOps>
